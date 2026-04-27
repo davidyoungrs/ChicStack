@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "clothingItem": {
+      "title": "Clothing Item",
+      "description": "An individual piece of clothing in the digital wardrobe.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["top", "bottom", "shoes", "outerwear", "accessory"] },
+        "imageUrl": { "type": "string" },
+        "color": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "weatherSuitability": { "type": "array", "items": { "type": "string" } },
+        "lastWornAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "imageUrl", "createdAt"]
+    },
+    "wornRecord": {
+      "title": "Worn Record",
+      "description": "A record of an outfit worn on a specific date.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "itemIds": { "type": "array", "items": { "type": "string" } },
+        "selfieUrl": { "type": "string" },
+        "weather": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "itemIds", "createdAt"]
+    },
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Private user information and preferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "stylePreference": { "type": "string", "enum": ["unisex", "male", "female"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "userProfile",
+      "description": "User profile data."
+    },
+    "users/{userId}/clothes/{itemId}": {
+      "schema": "clothingItem",
+      "description": "User's wardrobe items."
+    },
+    "users/{userId}/history/{recordId}": {
+      "schema": "wornRecord",
+      "description": "History of worn outfits."
+    }
+  }
+}

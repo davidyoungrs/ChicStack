@@ -1,0 +1,6 @@
+{
+  "name": "ChicStack",
+  "description": "AI-powered outfit therapist and digital wardrobe manager that suggests outfits based on weather and wear history.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["AI-powered outfit suggestions", "Wardrobe management", "Weather-aware styling"]
+}
